@@ -17,9 +17,9 @@ export default function Modal({ title, children, onClose }) {
             ref={dialog}
             onClose={onClose}
             aria-labelledby={titleId}
-            className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-32px)] max-w-lg overflow-y-auto rounded-lg border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/30"
+            className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-24px)] max-w-lg overflow-y-auto rounded-lg border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/30"
         >
-            <div className="flex items-center justify-between border-b border-line px-6 py-4">
+            <div className="flex items-center justify-between border-b border-line px-4 py-4 sm:px-6">
                 <h2
                     id={titleId}
                     className="text-base font-semibold"
@@ -37,7 +37,7 @@ export default function Modal({ title, children, onClose }) {
                 </button>
             </div>
 
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
                 {children}
             </div>
         </dialog>,

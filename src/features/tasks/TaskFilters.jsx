@@ -3,7 +3,7 @@ import { Search, X, RotateCcw } from 'lucide-react';
 import { priorities } from '../../data/priorities';
 
 const selectClass =
-    'rounded-md border border-line bg-surface px-3 py-2.5 text-xs text-ink';
+    'min-w-0 w-full rounded-md border border-line bg-surface px-3 py-2.5 text-xs text-ink md:w-auto';
 
 export default function TaskFilters({
     filters,
@@ -17,8 +17,8 @@ export default function TaskFilters({
         filters.sort !== 'default';
 
     return (
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-            <div className="relative min-w-48 flex-1">
+        <div className="mb-4 grid grid-cols-2 gap-2 md:flex md:flex-wrap md:items-center md:gap-3">
+            <div className="relative col-span-2 min-w-0 md:min-w-48 md:flex-1">
                 <Search
                     size={17}
                     className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
@@ -100,7 +100,7 @@ export default function TaskFilters({
                     onClick={onReset}
                     title="Reset filters"
                     aria-label="Reset filters"
-                    className="rounded-md border border-line bg-surface p-2.5 text-muted hover:text-ink"
+                    className="flex items-center justify-center rounded-md border border-line bg-surface p-2.5 text-muted hover:text-ink"
                 >
                     <RotateCcw size={16} />
                 </button>

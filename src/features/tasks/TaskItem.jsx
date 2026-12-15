@@ -29,18 +29,19 @@ export default function TaskItem({
     const locale = i18n.resolvedLanguage === 'uk' ? 'uk-UA' : 'en-GB';
 
     return (
-        <li className="flex items-start gap-4 px-5 py-4 transition-colors hover:bg-canvas/60">
+        <li className="flex items-start gap-2 px-3 py-4 transition-colors hover:bg-canvas/60 sm:gap-4 sm:px-5">
             <button
                 type="button"
                 onClick={() => onToggle(task.id)}
                 role="checkbox"
                 aria-checked={task.completed}
                 aria-label={t('tasks.toggle', { title: task.title })}
-                className={`mt-1 flex size-5 shrink-0 items-center justify-center rounded border transition-colors ${
-                    task.completed
+                className={
+                    'mt-1 flex size-6 shrink-0 items-center justify-center rounded border transition-colors ' +
+                    (task.completed
                         ? 'border-primary-600 bg-primary-600 text-white'
-                        : 'border-line hover:border-primary-500'
-                }`}
+                        : 'border-line hover:border-primary-500')
+                }
             >
                 {task.completed && (
                     <Check size={14} strokeWidth={2.5} />
@@ -114,7 +115,7 @@ export default function TaskItem({
                         onClick={() => onEdit(task)}
                         title={t('tasks.edit')}
                         aria-label={t('tasks.editLabel', { title: task.title })}
-                        className="rounded-md p-1.5 text-muted transition-colors hover:bg-primary-50 hover:text-primary-600"
+                        className="flex size-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-primary-50 hover:text-primary-600"
                     >
                         <Pencil size={15} strokeWidth={1.8} />
                     </button>
@@ -124,7 +125,7 @@ export default function TaskItem({
                         onClick={() => onDelete(task)}
                         title={t('tasks.delete')}
                         aria-label={t('tasks.deleteLabel', { title: task.title })}
-                        className="rounded-md p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-danger"
+                        className="flex size-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-50 hover:text-danger"
                     >
                         <Trash2 size={15} strokeWidth={1.8} />
                     </button>

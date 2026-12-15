@@ -75,6 +75,8 @@
     "common": {
         "cancel": "Cancel",
         "close": "Close dialog",
-        "language": "Interface language"
+        "language": "Interface language",
+        "openMenu": "Open navigation menu",
+        "closeMenu": "Close navigation menu"
     }
 }

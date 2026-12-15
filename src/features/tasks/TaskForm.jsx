@@ -191,7 +191,7 @@ export default function TaskForm({
                 </p>
             </div>
 
-            <div className="flex justify-end gap-3 border-t border-line pt-5">
+            <div className="flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:justify-end">
                 <button
                     type="button"
                     onClick={onCancel}

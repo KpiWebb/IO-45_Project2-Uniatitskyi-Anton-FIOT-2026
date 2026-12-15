@@ -178,7 +178,7 @@ export default function App() {
                 />
             )}
 
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 className="text-2xl font-semibold tracking-tight">
                         {activePage === 'all'
@@ -194,7 +194,7 @@ export default function App() {
                 <button
                     type="button"
                     onClick={handleOpenForm}
-                    className="flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700"
+                    className="flex w-full items-center justify-center gap-2 rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700 sm:w-auto"
                 >
                     <Plus size={17} />
                     {t('tasks.new')}

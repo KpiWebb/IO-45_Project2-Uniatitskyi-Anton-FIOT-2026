@@ -33,28 +33,28 @@ export default function TaskStats({ tasks }) {
     ];
 
     return (
-        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mb-6 grid grid-cols-3 gap-2 sm:mb-8 sm:gap-4">
             {stats.map((stat) => {
                 const Icon = stat.icon;
 
                 return (
                     <div
                         key={stat.label}
-                        className="rounded-lg border border-line bg-surface p-5"
+                        className="min-w-0 rounded-lg border border-line bg-surface p-3 sm:p-5"
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm text-muted">
+                            <span className="text-xs text-muted sm:text-sm">
                                 {stat.label}
                             </span>
 
                             <Icon
                                 size={19}
                                 strokeWidth={1.8}
-                                className={stat.color}
+                                className={'hidden sm:block ' + stat.color}
                             />
                         </div>
 
-                        <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums">
+                        <p className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
                             {stat.value}
                         </p>
                     </div>

@@ -7,7 +7,7 @@ export default function Sidebar({ activePage, onNavigate }) {
     const { t } = useTranslation();
 
     return (
-        <aside className="flex w-60 shrink-0 flex-col border-r border-line bg-surface">
+        <aside className="flex w-full min-w-0 flex-col border-r border-line bg-surface lg:w-60">
             <div className="flex items-center gap-3 px-5 py-6">
                 <div className="flex size-9 items-center justify-center rounded-lg bg-primary-600 text-white">
                     <CheckCheck size={21} />
@@ -18,7 +18,7 @@ export default function Sidebar({ activePage, onNavigate }) {
                 </span>
             </div>
 
-            <nav className="flex-1 px-3">
+            <nav className="flex-1 overflow-y-auto px-3 pb-4">
                 <p className="mb-2 px-3 text-[11px] font-medium uppercase tracking-wide text-muted">
                     {t('navigation.workspace')}
                 </p>
