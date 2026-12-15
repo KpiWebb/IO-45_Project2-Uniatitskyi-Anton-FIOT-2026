@@ -1,32 +1,47 @@
-import { CheckCheck } from 'lucide-react';
+import { useState } from 'react';
+import { ListTodo } from 'lucide-react';
+
+import Layout from './components/layout/Layout';
+import { navigation, categories } from './data/navigation';
 
 export default function App() {
-    return (
-        <main className="flex min-h-screen items-center justify-center px-6">
-            <div className="w-full max-w-sm">
-                <div className="mb-6 flex size-12 items-center justify-center rounded-lg bg-primary-600 text-white">
-                    <CheckCheck size={26} strokeWidth={2} />
-                </div>
+    const [activePage, setActivePage] = useState('all');
 
-                <h1 className="text-3xl font-semibold tracking-tight">
-                    TaskFlow
+    const currentPage = [...navigation, ...categories].find(
+        (item) => item.id === activePage
+    );
+
+    const pageTitle = currentPage?.label || 'All tasks';
+
+    return (
+        <Layout
+            activePage={activePage}
+            onNavigate={setActivePage}
+            title={pageTitle}
+        >
+            <div className="mb-8">
+                <h1 className="text-2xl font-semibold tracking-tight">
+                    {activePage === 'all' ? 'My tasks' : pageTitle}
                 </h1>
 
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                    A simple workspace for managing your tasks,
-                    priorities and daily activities.
+                <p className="mt-2 text-sm text-muted">
+                    Organize your work, one task at a time.
                 </p>
-
-                <div className="mt-8 border-t border-line pt-4">
-                    <div className="flex items-center gap-2">
-                        <span className="size-2 rounded-full bg-success" />
-
-                        <span className="text-xs text-muted">
-                            Workspace initialized
-                        </span>
-                    </div>
-                </div>
             </div>
-        </main>
+
+            <section className="flex min-h-72 flex-col items-center justify-center rounded-lg border border-dashed border-line bg-surface p-8 text-center">
+                <div className="mb-4 flex size-12 items-center justify-center rounded-lg bg-canvas text-muted">
+                    <ListTodo size={24} strokeWidth={1.5} />
+                </div>
+
+                <h2 className="text-sm font-medium">
+                    No tasks yet
+                </h2>
+
+                <p className="mt-2 text-sm text-muted">
+                    Your tasks will appear here.
+                </p>
+            </section>
+        </Layout>
     );
 }
