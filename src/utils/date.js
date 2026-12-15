@@ -8,12 +8,12 @@ export function getToday() {
     return `${year}-${month}-${day}`;
 }
 
-export function formatDate(date) {
+export function formatDate(date, locale = 'uk-UA') {
     if (!date) {
         return '';
     }
 
-    return new Intl.DateTimeFormat('en-GB', {
+    return new Intl.DateTimeFormat(locale, {
         day: 'numeric',
         month: 'short',
     }).format(new Date(`${date}T00:00:00`));

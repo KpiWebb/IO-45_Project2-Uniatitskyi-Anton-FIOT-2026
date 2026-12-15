@@ -7,6 +7,7 @@ import {
 
 import { categories } from '../../data/navigation';
 import { formatDate, isOverdue } from '../../utils/date';
+import { useTranslation } from 'react-i18next';
 
 const priorityStyles = {
     high: 'text-danger',
@@ -24,6 +25,8 @@ export default function TaskItem({
         (item) => item.id === task.category
     );
     const overdue = isOverdue(task);
+    const { t, i18n } = useTranslation();
+    const locale = i18n.resolvedLanguage === 'uk' ? 'uk-UA' : 'en-GB';
 
     return (
         <li className="flex items-start gap-4 px-5 py-4 transition-colors hover:bg-canvas/60">
@@ -32,7 +35,7 @@ export default function TaskItem({
                 onClick={() => onToggle(task.id)}
                 role="checkbox"
                 aria-checked={task.completed}
-                aria-label={`Complete ${task.title}`}
+                aria-label={t('tasks.toggle', { title: task.title })}
                 className={`mt-1 flex size-5 shrink-0 items-center justify-center rounded border transition-colors ${
                     task.completed
                         ? 'border-primary-600 bg-primary-600 text-white'
@@ -71,7 +74,7 @@ export default function TaskItem({
                                 }}
                             />
 
-                            {category.label}
+                            {t(`categories.${category.id}`)}
                         </span>
                     )}
 
@@ -83,11 +86,11 @@ export default function TaskItem({
                         >
                             <CalendarDays size={13} />
 
-                            {formatDate(task.dueDate)}
+                            {formatDate(task.dueDate, locale)}
 
                             {overdue && (
                                 <span className="font-medium">
-                                    · Overdue
+                                    · {t('tasks.overdue')}
                                 </span>
                             )}
                         </span>
@@ -102,15 +105,15 @@ export default function TaskItem({
                     }`}
                 >
                     <span className="size-1.5 rounded-full bg-current" />
-                    {task.priority}
+                    {t('priorities.' + task.priority)}
                 </span>
 
                 <div className="flex items-center gap-1">
                     <button
                         type="button"
                         onClick={() => onEdit(task)}
-                        title="Edit task"
-                        aria-label={`Edit ${task.title}`}
+                        title={t('tasks.edit')}
+                        aria-label={t('tasks.editLabel', { title: task.title })}
                         className="rounded-md p-1.5 text-muted transition-colors hover:bg-primary-50 hover:text-primary-600"
                     >
                         <Pencil size={15} strokeWidth={1.8} />
@@ -119,8 +122,8 @@ export default function TaskItem({
                     <button
                         type="button"
                         onClick={() => onDelete(task)}
-                        title="Delete task"
-                        aria-label={`Delete ${task.title}`}
+                        title={t('tasks.delete')}
+                        aria-label={t('tasks.deleteLabel', { title: task.title })}
                         className="rounded-md p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-danger"
                     >
                         <Trash2 size={15} strokeWidth={1.8} />

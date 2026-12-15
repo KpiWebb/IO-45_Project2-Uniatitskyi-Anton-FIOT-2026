@@ -1,0 +1,80 @@
+{
+    "navigation": {
+        "workspace": "Workspace",
+        "categories": "Categories",
+        "overview": "Overview",
+        "all": "All tasks",
+        "today": "Today",
+        "completed": "Completed",
+        "personalWorkspace": "Personal workspace"
+    },
+    "categories": {
+        "university": "University",
+        "development": "Development",
+        "personal": "Personal"
+    },
+    "priorities": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+    },
+    "stats": {
+        "total": "Total tasks",
+        "pending": "Pending",
+        "completed": "Completed"
+    },
+    "tasks": {
+        "myTasks": "My tasks",
+        "subtitle": "Organize your work, one task at a time.",
+        "new": "New task",
+        "edit": "Edit task",
+        "delete": "Delete task",
+        "list": "Tasks",
+        "count_one": "{{count}} task",
+        "count_other": "{{count}} tasks",
+        "empty": "No tasks found",
+        "emptyDescription": "There are no tasks in this section.",
+        "overdue": "Overdue",
+        "toggle": "Change completion status of {{title}}",
+        "editLabel": "Edit {{title}}",
+        "deleteLabel": "Delete {{title}}"
+    },
+    "form": {
+        "title": "Task title",
+        "titlePlaceholder": "What needs to be done?",
+        "titleRequired": "Please enter a task title.",
+        "description": "Description",
+        "descriptionPlaceholder": "Add some details...",
+        "category": "Category",
+        "priority": "Priority",
+        "dueDate": "Due date",
+        "dueDateHint": "Optional. Leave empty if there is no deadline.",
+        "create": "Create task",
+        "save": "Save changes"
+    },
+    "filters": {
+        "search": "Search tasks...",
+        "clearSearch": "Clear search",
+        "allPriorities": "All priorities",
+        "allStatuses": "All statuses",
+        "pending": "Pending",
+        "completed": "Completed",
+        "defaultOrder": "Default order",
+        "date": "Due date",
+        "priority": "Priority",
+        "title": "Name",
+        "reset": "Reset filters",
+        "filterPriority": "Filter by priority",
+        "filterStatus": "Filter by status",
+        "sort": "Sort tasks"
+    },
+    "delete": {
+        "heading": "Delete this task?",
+        "message": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone."
+    },
+    "common": {
+        "cancel": "Cancel",
+        "close": "Close dialog",
+        "language": "Interface language"
+    }
+}

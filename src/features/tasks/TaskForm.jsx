@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { categories } from '../../data/navigation';
 import { priorities } from '../../data/priorities';
@@ -11,6 +12,8 @@ export default function TaskForm({
     onSubmit,
     onCancel,
 }) {
+    const { t } = useTranslation();
+
     const [values, setValues] = useState({
         title: initialValues?.title ?? '',
         description: initialValues?.description ?? '',
@@ -40,7 +43,7 @@ export default function TaskForm({
         const title = values.title.trim();
 
         if (!title) {
-            setError('Please enter a task title.');
+            setError('form.titleRequired');
             return;
         }
 
@@ -59,7 +62,7 @@ export default function TaskForm({
                     htmlFor="title"
                     className="mb-2 block text-sm font-medium"
                 >
-                    Task title
+                    {t('form.title')}
                     <span className="ml-1 text-danger">*</span>
                 </label>
 
@@ -69,14 +72,16 @@ export default function TaskForm({
                     type="text"
                     value={values.title}
                     onChange={handleChange}
-                    placeholder="What needs to be done?"
+                    placeholder={t('form.titlePlaceholder')}
                     maxLength={100}
                     aria-required="true"
                     aria-invalid={Boolean(error)}
-                    aria-describedby={error ? 'title-error' : undefined}
-                    className={`${inputClass} ${
-                        error ? 'border-danger' : ''
-                    }`}
+                    aria-describedby={
+                        error ? 'title-error' : undefined
+                    }
+                    className={
+                        inputClass + (error ? ' border-danger' : '')
+                    }
                 />
 
                 {error && (
@@ -85,7 +90,7 @@ export default function TaskForm({
                         role="alert"
                         className="mt-1.5 text-xs text-danger"
                     >
-                        {error}
+                        {t(error)}
                     </p>
                 )}
             </div>
@@ -95,7 +100,7 @@ export default function TaskForm({
                     htmlFor="description"
                     className="mb-2 block text-sm font-medium"
                 >
-                    Description
+                    {t('form.description')}
                 </label>
 
                 <textarea
@@ -103,10 +108,10 @@ export default function TaskForm({
                     name="description"
                     value={values.description}
                     onChange={handleChange}
-                    placeholder="Add some details..."
+                    placeholder={t('form.descriptionPlaceholder')}
                     rows={3}
                     maxLength={500}
-                    className={`${inputClass} resize-y`}
+                    className={inputClass + ' resize-y'}
                 />
             </div>
 
@@ -116,7 +121,7 @@ export default function TaskForm({
                         htmlFor="category"
                         className="mb-2 block text-sm font-medium"
                     >
-                        Category
+                        {t('form.category')}
                     </label>
 
                     <select
@@ -131,7 +136,7 @@ export default function TaskForm({
                                 key={category.id}
                                 value={category.id}
                             >
-                                {category.label}
+                                {t('categories.' + category.id)}
                             </option>
                         ))}
                     </select>
@@ -142,7 +147,7 @@ export default function TaskForm({
                         htmlFor="priority"
                         className="mb-2 block text-sm font-medium"
                     >
-                        Priority
+                        {t('form.priority')}
                     </label>
 
                     <select
@@ -157,7 +162,7 @@ export default function TaskForm({
                                 key={priority.id}
                                 value={priority.id}
                             >
-                                {priority.label}
+                                {t('priorities.' + priority.id)}
                             </option>
                         ))}
                     </select>
@@ -169,7 +174,7 @@ export default function TaskForm({
                     htmlFor="dueDate"
                     className="mb-2 block text-sm font-medium"
                 >
-                    Due date
+                    {t('form.dueDate')}
                 </label>
 
                 <input
@@ -182,7 +187,7 @@ export default function TaskForm({
                 />
 
                 <p className="mt-1.5 text-xs text-muted">
-                    Optional. Leave empty if there is no deadline.
+                    {t('form.dueDateHint')}
                 </p>
             </div>
 
@@ -192,14 +197,18 @@ export default function TaskForm({
                     onClick={onCancel}
                     className="rounded-md border border-line px-4 py-2.5 text-sm font-medium hover:bg-canvas"
                 >
-                    Cancel
+                    {t('common.cancel')}
                 </button>
 
                 <button
                     type="submit"
-                    className="rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-700"
+                    className="rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700"
                 >
-                    {initialValues?.id ? 'Save changes' : 'Create task'}
+                    {t(
+                        initialValues?.id
+                            ? 'form.save'
+                            : 'form.create'
+                    )}
                 </button>
             </div>
         </form>

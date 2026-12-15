@@ -1,6 +1,7 @@
 import { ListTodo } from 'lucide-react';
 
 import TaskItem from './TaskItem';
+import { useTranslation } from 'react-i18next';
 
 export default function TaskList({
     tasks,
@@ -8,15 +9,16 @@ export default function TaskList({
     onEdit,
     onDelete,
 }) {
+    const { t } = useTranslation();
     return (
         <section className="overflow-hidden rounded-lg border border-line bg-surface">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
                 <h2 className="text-sm font-semibold">
-                    Tasks
+                    {t('tasks.list')}
                 </h2>
 
                 <span className="text-xs text-muted">
-                    {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}
+                    {t('tasks.count', { count: tasks.length })}
                 </span>
             </div>
 
@@ -27,11 +29,11 @@ export default function TaskList({
                     </div>
 
                     <h3 className="text-sm font-medium">
-                        No tasks found
+                        {t('tasks.empty')}
                     </h3>
 
                     <p className="mt-2 text-xs text-muted">
-                        There are no tasks in this section.
+                        {t('tasks.emptyDescription')}
                     </p>
                 </div>
             ) : (

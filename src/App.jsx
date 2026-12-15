@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import Layout from './components/layout/Layout';
 import Modal from './components/ui/Modal';
@@ -10,7 +11,7 @@ import TaskForm from './features/tasks/TaskForm';
 import TaskFilters from './features/tasks/TaskFilters';
 import DeleteTaskDialog from './features/tasks/DeleteTaskDialog';
 
-import { navigation, categories } from './data/navigation';
+import { categories } from './data/navigation';
 import { initialTasks } from './data/tasks';
 
 import { getToday } from './utils/date';
@@ -24,6 +25,8 @@ const DEFAULT_FILTERS = {
 };
 
 export default function App() {
+    const { t, i18n } = useTranslation();
+
     const [activePage, setActivePage] = useState('all');
     const [tasks, setTasks] = useState(initialTasks);
     const [filters, setFilters] = useState(DEFAULT_FILTERS);
@@ -32,20 +35,19 @@ export default function App() {
     const [editingTask, setEditingTask] = useState(null);
     const [deletingTask, setDeletingTask] = useState(null);
 
-    const currentPage = [...navigation, ...categories].find(
-        (item) => item.id === activePage
-    );
-
-    const pageTitle = currentPage?.label || 'All tasks';
-
     const activeCategory = categories.find(
         (category) => category.id === activePage
     );
 
+    const pageTitle = activeCategory
+        ? t('categories.' + activeCategory.id)
+        : t('navigation.' + activePage);
+
     const visibleTasks = filterTasks(
         tasks,
         activePage,
-        filters
+        filters,
+        i18n.resolvedLanguage
     );
 
     function handleToggleTask(taskId) {
@@ -135,7 +137,9 @@ export default function App() {
         >
             {isFormOpen && (
                 <Modal
-                    title={editingTask ? 'Edit task' : 'New task'}
+                    title={t(
+                        editingTask ? 'tasks.edit' : 'tasks.new'
+                    )}
                     onClose={handleCloseForm}
                 >
                     <TaskForm
@@ -171,12 +175,12 @@ export default function App() {
                 <div>
                     <h1 className="text-2xl font-semibold tracking-tight">
                         {activePage === 'all'
-                            ? 'My tasks'
+                            ? t('tasks.myTasks')
                             : pageTitle}
                     </h1>
 
                     <p className="mt-2 text-sm text-muted">
-                        Organize your work, one task at a time.
+                        {t('tasks.subtitle')}
                     </p>
                 </div>
 
@@ -186,7 +190,7 @@ export default function App() {
                     className="flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700"
                 >
                     <Plus size={17} />
-                    New task
+                    {t('tasks.new')}
                 </button>
             </div>
 

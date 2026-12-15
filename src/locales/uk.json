@@ -1,0 +1,82 @@
+{
+    "navigation": {
+        "workspace": "Робочий простір",
+        "categories": "Категорії",
+        "overview": "Огляд",
+        "all": "Усі завдання",
+        "today": "Сьогодні",
+        "completed": "Виконані",
+        "personalWorkspace": "Особистий простір"
+    },
+    "categories": {
+        "university": "Університет",
+        "development": "Розробка",
+        "personal": "Особисте"
+    },
+    "priorities": {
+        "low": "Низький",
+        "medium": "Середній",
+        "high": "Високий"
+    },
+    "stats": {
+        "total": "Усього завдань",
+        "pending": "Активні",
+        "completed": "Виконані"
+    },
+    "tasks": {
+        "myTasks": "Мої завдання",
+        "subtitle": "Організовуйте свою роботу крок за кроком.",
+        "new": "Нове завдання",
+        "edit": "Редагувати завдання",
+        "delete": "Видалити завдання",
+        "list": "Завдання",
+        "count_one": "{{count}} завдання",
+        "count_few": "{{count}} завдання",
+        "count_many": "{{count}} завдань",
+        "count_other": "{{count}} завдання",
+        "empty": "Завдань не знайдено",
+        "emptyDescription": "У цьому розділі немає завдань.",
+        "overdue": "Прострочено",
+        "toggle": "Змінити стан виконання завдання {{title}}",
+        "editLabel": "Редагувати {{title}}",
+        "deleteLabel": "Видалити {{title}}"
+    },
+    "form": {
+        "title": "Назва завдання",
+        "titlePlaceholder": "Що потрібно зробити?",
+        "titleRequired": "Введіть назву завдання.",
+        "description": "Опис",
+        "descriptionPlaceholder": "Додайте подробиці...",
+        "category": "Категорія",
+        "priority": "Пріоритет",
+        "dueDate": "Термін виконання",
+        "dueDateHint": "Необов'язково. Залиште порожнім, якщо терміну немає.",
+        "create": "Створити завдання",
+        "save": "Зберегти зміни"
+    },
+    "filters": {
+        "search": "Пошук завдань...",
+        "clearSearch": "Очистити пошук",
+        "allPriorities": "Усі пріоритети",
+        "allStatuses": "Усі статуси",
+        "pending": "Активні",
+        "completed": "Виконані",
+        "defaultOrder": "За замовчуванням",
+        "date": "Термін виконання",
+        "priority": "Пріоритет",
+        "title": "Назва",
+        "reset": "Скинути фільтри",
+        "filterPriority": "Фільтрувати за пріоритетом",
+        "filterStatus": "Фільтрувати за статусом",
+        "sort": "Сортувати завдання"
+    },
+    "delete": {
+        "heading": "Видалити це завдання?",
+        "message": "Ви впевнені, що хочете видалити завдання «{{title}}»? Цю дію неможливо скасувати."
+    },
+    "common": {
+        "cancel": "Скасувати",
+        "close": "Закрити вікно",
+        "language": "Мова інтерфейсу"
+    }
+}

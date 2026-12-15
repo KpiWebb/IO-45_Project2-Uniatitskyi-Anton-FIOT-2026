@@ -1,4 +1,5 @@
 import { Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import Modal from '../../components/ui/Modal';
 
@@ -7,8 +8,10 @@ export default function DeleteTaskDialog({
     onConfirm,
     onCancel,
 }) {
+    const { t } = useTranslation();
+
     return (
-        <Modal title="Delete task" onClose={onCancel}>
+        <Modal title={t('tasks.delete')} onClose={onCancel}>
             <div className="flex items-start gap-4">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-red-50 text-danger">
                     <Trash2 size={20} strokeWidth={1.8} />
@@ -16,15 +19,13 @@ export default function DeleteTaskDialog({
 
                 <div className="min-w-0">
                     <h3 className="text-sm font-medium">
-                        Delete this task?
+                        {t('delete.heading')}
                     </h3>
 
                     <p className="mt-2 break-words text-sm leading-relaxed text-muted">
-                        Are you sure you want to delete{' '}
-                        <span className="font-medium text-ink">
-                            "{task.title}"
-                        </span>
-                        ? This action cannot be undone.
+                        {t('delete.message', {
+                            title: task.title,
+                        })}
                     </p>
                 </div>
             </div>
@@ -35,7 +36,7 @@ export default function DeleteTaskDialog({
                     onClick={onCancel}
                     className="rounded-md border border-line px-4 py-2.5 text-sm font-medium hover:bg-canvas"
                 >
-                    Cancel
+                    {t('common.cancel')}
                 </button>
 
                 <button
@@ -43,7 +44,7 @@ export default function DeleteTaskDialog({
                     onClick={() => onConfirm(task.id)}
                     className="rounded-md bg-danger px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#965447]"
                 >
-                    Delete task
+                    {t('tasks.delete')}
                 </button>
             </div>
         </Modal>

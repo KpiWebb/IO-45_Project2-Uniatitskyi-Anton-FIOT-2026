@@ -6,7 +6,7 @@ const priorityOrder = {
     low: 2,
 };
 
-export function filterTasks(tasks, activePage, filters) {
+export function filterTasks(tasks, activePage, filters, locale = 'uk') {
     const today = getToday();
     const search = filters.search.trim().toLowerCase();
 
@@ -85,7 +85,7 @@ export function filterTasks(tasks, activePage, filters) {
 
         case 'title':
             return filteredTasks.sort((a, b) =>
-                a.title.localeCompare(b.title)
+                a.title.localeCompare(b.title, locale)
             );
 
         default:

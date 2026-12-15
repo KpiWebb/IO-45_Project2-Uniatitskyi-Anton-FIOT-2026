@@ -3,27 +3,29 @@ import {
     Clock3,
     CircleCheck,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function TaskStats({ tasks }) {
+    const { t } = useTranslation();
     const completed = tasks.filter(
         (task) => task.completed
     ).length;
 
     const stats = [
         {
-            label: 'Total tasks',
+            label: t('stats.total'),
             value: tasks.length,
             icon: ListTodo,
             color: 'text-primary-600',
         },
         {
-            label: 'Pending',
+            label: t('stats.pending'),
             value: tasks.length - completed,
             icon: Clock3,
             color: 'text-warning',
         },
         {
-            label: 'Completed',
+            label: t('stats.completed'),
             value: completed,
             icon: CircleCheck,
             color: 'text-success',
