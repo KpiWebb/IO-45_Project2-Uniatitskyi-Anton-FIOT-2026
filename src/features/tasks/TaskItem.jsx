@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 import { categories } from '../../data/navigation';
-import { formatDate } from '../../utils/date';
+import { formatDate, isOverdue } from '../../utils/date';
 
 const priorityStyles = {
     high: 'text-danger',
@@ -23,6 +23,7 @@ export default function TaskItem({
     const category = categories.find(
         (item) => item.id === task.category
     );
+    const overdue = isOverdue(task);
 
     return (
         <li className="flex items-start gap-4 px-5 py-4 transition-colors hover:bg-canvas/60">
@@ -75,9 +76,20 @@ export default function TaskItem({
                     )}
 
                     {task.dueDate && (
-                        <span className="flex items-center gap-1.5 text-xs text-muted">
+                        <span
+                            className={`flex items-center gap-1.5 text-xs ${
+                                overdue ? 'text-danger' : 'text-muted'
+                            }`}
+                        >
                             <CalendarDays size={13} />
+
                             {formatDate(task.dueDate)}
+
+                            {overdue && (
+                                <span className="font-medium">
+                                    · Overdue
+                                </span>
+                            )}
                         </span>
                     )}
                 </div>

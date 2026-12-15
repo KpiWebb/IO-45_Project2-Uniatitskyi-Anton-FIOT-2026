@@ -18,3 +18,11 @@ export function formatDate(date) {
         month: 'short',
     }).format(new Date(`${date}T00:00:00`));
 }
+
+export function isOverdue(task) {
+    return Boolean(
+        task.dueDate &&
+        !task.completed &&
+        task.dueDate < getToday()
+    );
+}

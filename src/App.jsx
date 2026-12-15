@@ -7,15 +7,26 @@ import Modal from './components/ui/Modal';
 import TaskStats from './features/tasks/TaskStats';
 import TaskList from './features/tasks/TaskList';
 import TaskForm from './features/tasks/TaskForm';
+import TaskFilters from './features/tasks/TaskFilters';
 import DeleteTaskDialog from './features/tasks/DeleteTaskDialog';
 
 import { navigation, categories } from './data/navigation';
 import { initialTasks } from './data/tasks';
+
 import { getToday } from './utils/date';
+import { filterTasks } from './utils/filterTasks';
+
+const DEFAULT_FILTERS = {
+    search: '',
+    priority: 'all',
+    status: 'all',
+    sort: 'default',
+};
 
 export default function App() {
     const [activePage, setActivePage] = useState('all');
     const [tasks, setTasks] = useState(initialTasks);
+    const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingTask, setEditingTask] = useState(null);
@@ -31,22 +42,11 @@ export default function App() {
         (category) => category.id === activePage
     );
 
-    const visibleTasks = tasks.filter((task) => {
-        switch (activePage) {
-            case 'all':
-            case 'overview':
-                return true;
-
-            case 'today':
-                return task.dueDate === getToday();
-
-            case 'completed':
-                return task.completed;
-
-            default:
-                return task.category === activePage;
-        }
-    });
+    const visibleTasks = filterTasks(
+        tasks,
+        activePage,
+        filters
+    );
 
     function handleToggleTask(taskId) {
         setTasks((previousTasks) =>
@@ -56,6 +56,22 @@ export default function App() {
                     : task
             )
         );
+    }
+
+    function handleFilterChange(name, value) {
+        setFilters((previousFilters) => ({
+            ...previousFilters,
+            [name]: value,
+        }));
+    }
+
+    function handleResetFilters() {
+        setFilters(DEFAULT_FILTERS);
+    }
+
+    function handleNavigate(page) {
+        setActivePage(page);
+        handleResetFilters();
     }
 
     function handleOpenForm() {
@@ -81,7 +97,7 @@ export default function App() {
         ]);
 
         handleCloseForm();
-        setActivePage('all');
+        handleNavigate('all');
     }
 
     function handleEditTask(task) {
@@ -114,7 +130,7 @@ export default function App() {
     return (
         <Layout
             activePage={activePage}
-            onNavigate={setActivePage}
+            onNavigate={handleNavigate}
             title={pageTitle}
         >
             {isFormOpen && (
@@ -175,6 +191,12 @@ export default function App() {
             </div>
 
             <TaskStats tasks={tasks} />
+
+            <TaskFilters
+                filters={filters}
+                onChange={handleFilterChange}
+                onReset={handleResetFilters}
+            />
 
             <TaskList
                 tasks={visibleTasks}
