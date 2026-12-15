@@ -1,17 +1,53 @@
 import { useState } from 'react';
-import { ListTodo } from 'lucide-react';
 
 import Layout from './components/layout/Layout';
+
+import TaskStats from './features/tasks/TaskStats';
+import TaskList from './features/tasks/TaskList';
+
 import { navigation, categories } from './data/navigation';
+import { initialTasks } from './data/tasks';
+import { getToday } from './utils/date';
 
 export default function App() {
     const [activePage, setActivePage] = useState('all');
+    const [tasks, setTasks] = useState(initialTasks);
 
     const currentPage = [...navigation, ...categories].find(
         (item) => item.id === activePage
     );
 
     const pageTitle = currentPage?.label || 'All tasks';
+
+    const visibleTasks = tasks.filter((task) => {
+        switch (activePage) {
+            case 'all':
+            case 'overview':
+                return true;
+
+            case 'today':
+                return task.dueDate === getToday();
+
+            case 'completed':
+                return task.completed;
+
+            default:
+                return task.category === activePage;
+        }
+    });
+
+    function handleToggleTask(taskId) {
+        setTasks((previousTasks) =>
+            previousTasks.map((task) =>
+                task.id === taskId
+                    ? {
+                          ...task,
+                          completed: !task.completed,
+                      }
+                    : task
+            )
+        );
+    }
 
     return (
         <Layout
@@ -29,19 +65,12 @@ export default function App() {
                 </p>
             </div>
 
-            <section className="flex min-h-72 flex-col items-center justify-center rounded-lg border border-dashed border-line bg-surface p-8 text-center">
-                <div className="mb-4 flex size-12 items-center justify-center rounded-lg bg-canvas text-muted">
-                    <ListTodo size={24} strokeWidth={1.5} />
-                </div>
+            <TaskStats tasks={tasks} />
 
-                <h2 className="text-sm font-medium">
-                    No tasks yet
-                </h2>
-
-                <p className="mt-2 text-sm text-muted">
-                    Your tasks will appear here.
-                </p>
-            </section>
+            <TaskList
+                tasks={visibleTasks}
+                onToggle={handleToggleTask}
+            />
         </Layout>
     );
 }
