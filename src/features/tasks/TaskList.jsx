@@ -2,7 +2,12 @@ import { ListTodo } from 'lucide-react';
 
 import TaskItem from './TaskItem';
 
-export default function TaskList({ tasks, onToggle }) {
+export default function TaskList({
+    tasks,
+    onToggle,
+    onEdit,
+    onDelete,
+}) {
     return (
         <section className="overflow-hidden rounded-lg border border-line bg-surface">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
@@ -36,6 +41,8 @@ export default function TaskList({ tasks, onToggle }) {
                             key={task.id}
                             task={task}
                             onToggle={onToggle}
+                            onEdit={onEdit}
+                            onDelete={onDelete}
                         />
                     ))}
                 </ul>

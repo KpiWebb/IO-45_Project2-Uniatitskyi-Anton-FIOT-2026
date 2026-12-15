@@ -1,4 +1,9 @@
-import { Check, CalendarDays } from 'lucide-react';
+import {
+    Check,
+    CalendarDays,
+    Pencil,
+    Trash2,
+} from 'lucide-react';
 
 import { categories } from '../../data/navigation';
 import { formatDate } from '../../utils/date';
@@ -9,7 +14,12 @@ const priorityStyles = {
     low: 'text-success',
 };
 
-export default function TaskItem({ task, onToggle }) {
+export default function TaskItem({
+    task,
+    onToggle,
+    onEdit,
+    onDelete,
+}) {
     const category = categories.find(
         (item) => item.id === task.category
     );
@@ -35,7 +45,7 @@ export default function TaskItem({ task, onToggle }) {
 
             <div className="min-w-0 flex-1">
                 <h3
-                    className={`text-sm font-medium ${
+                    className={`break-words text-sm font-medium ${
                         task.completed
                             ? 'text-muted line-through'
                             : 'text-ink'
@@ -45,7 +55,7 @@ export default function TaskItem({ task, onToggle }) {
                 </h3>
 
                 {task.description && (
-                    <p className="mt-1 text-xs leading-relaxed text-muted">
+                    <p className="mt-1 break-words text-xs leading-relaxed text-muted">
                         {task.description}
                     </p>
                 )}
@@ -67,22 +77,44 @@ export default function TaskItem({ task, onToggle }) {
                     {task.dueDate && (
                         <span className="flex items-center gap-1.5 text-xs text-muted">
                             <CalendarDays size={13} />
-
                             {formatDate(task.dueDate)}
                         </span>
                     )}
                 </div>
             </div>
 
-            <span
-                className={`mt-1 flex shrink-0 items-center gap-1.5 text-xs capitalize ${
-                    priorityStyles[task.priority]
-                }`}
-            >
-                <span className="size-1.5 rounded-full bg-current" />
+            <div className="flex shrink-0 flex-col items-end gap-2">
+                <span
+                    className={`flex items-center gap-1.5 text-xs capitalize ${
+                        priorityStyles[task.priority]
+                    }`}
+                >
+                    <span className="size-1.5 rounded-full bg-current" />
+                    {task.priority}
+                </span>
 
-                {task.priority}
-            </span>
+                <div className="flex items-center gap-1">
+                    <button
+                        type="button"
+                        onClick={() => onEdit(task)}
+                        title="Edit task"
+                        aria-label={`Edit ${task.title}`}
+                        className="rounded-md p-1.5 text-muted transition-colors hover:bg-primary-50 hover:text-primary-600"
+                    >
+                        <Pencil size={15} strokeWidth={1.8} />
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => onDelete(task)}
+                        title="Delete task"
+                        aria-label={`Delete ${task.title}`}
+                        className="rounded-md p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-danger"
+                    >
+                        <Trash2 size={15} strokeWidth={1.8} />
+                    </button>
+                </div>
+            </div>
         </li>
     );
 }

@@ -7,6 +7,7 @@ import Modal from './components/ui/Modal';
 import TaskStats from './features/tasks/TaskStats';
 import TaskList from './features/tasks/TaskList';
 import TaskForm from './features/tasks/TaskForm';
+import DeleteTaskDialog from './features/tasks/DeleteTaskDialog';
 
 import { navigation, categories } from './data/navigation';
 import { initialTasks } from './data/tasks';
@@ -15,7 +16,10 @@ import { getToday } from './utils/date';
 export default function App() {
     const [activePage, setActivePage] = useState('all');
     const [tasks, setTasks] = useState(initialTasks);
+
     const [isFormOpen, setIsFormOpen] = useState(false);
+    const [editingTask, setEditingTask] = useState(null);
+    const [deletingTask, setDeletingTask] = useState(null);
 
     const currentPage = [...navigation, ...categories].find(
         (item) => item.id === activePage
@@ -54,6 +58,16 @@ export default function App() {
         );
     }
 
+    function handleOpenForm() {
+        setEditingTask(null);
+        setIsFormOpen(true);
+    }
+
+    function handleCloseForm() {
+        setIsFormOpen(false);
+        setEditingTask(null);
+    }
+
     function handleCreateTask(values) {
         const newTask = {
             ...values,
@@ -66,12 +80,35 @@ export default function App() {
             ...previousTasks,
         ]);
 
-        setIsFormOpen(false);
+        handleCloseForm();
         setActivePage('all');
     }
 
-    function handleCloseForm() {
-        setIsFormOpen(false);
+    function handleEditTask(task) {
+        setEditingTask(task);
+        setIsFormOpen(true);
+    }
+
+    function handleUpdateTask(values) {
+        setTasks((previousTasks) =>
+            previousTasks.map((task) =>
+                task.id === editingTask.id
+                    ? { ...task, ...values }
+                    : task
+            )
+        );
+
+        handleCloseForm();
+    }
+
+    function handleDeleteTask(taskId) {
+        setTasks((previousTasks) =>
+            previousTasks.filter(
+                (task) => task.id !== taskId
+            )
+        );
+
+        setDeletingTask(null);
     }
 
     return (
@@ -82,21 +119,36 @@ export default function App() {
         >
             {isFormOpen && (
                 <Modal
-                    title="New task"
+                    title={editingTask ? 'Edit task' : 'New task'}
                     onClose={handleCloseForm}
                 >
                     <TaskForm
-                        initialValues={{
-                            category: activeCategory?.id,
-                            dueDate:
-                                activePage === 'today'
-                                    ? getToday()
-                                    : '',
-                        }}
-                        onSubmit={handleCreateTask}
+                        key={editingTask?.id ?? 'new'}
+                        initialValues={
+                            editingTask ?? {
+                                category: activeCategory?.id,
+                                dueDate:
+                                    activePage === 'today'
+                                        ? getToday()
+                                        : '',
+                            }
+                        }
+                        onSubmit={
+                            editingTask
+                                ? handleUpdateTask
+                                : handleCreateTask
+                        }
                         onCancel={handleCloseForm}
                     />
                 </Modal>
+            )}
+
+            {deletingTask && (
+                <DeleteTaskDialog
+                    task={deletingTask}
+                    onConfirm={handleDeleteTask}
+                    onCancel={() => setDeletingTask(null)}
+                />
             )}
 
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -114,7 +166,7 @@ export default function App() {
 
                 <button
                     type="button"
-                    onClick={() => setIsFormOpen(true)}
+                    onClick={handleOpenForm}
                     className="flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700"
                 >
                     <Plus size={17} />
@@ -127,6 +179,8 @@ export default function App() {
             <TaskList
                 tasks={visibleTasks}
                 onToggle={handleToggleTask}
+                onEdit={handleEditTask}
+                onDelete={setDeletingTask}
             />
         </Layout>
     );
