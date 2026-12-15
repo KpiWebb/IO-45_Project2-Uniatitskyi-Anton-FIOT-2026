@@ -4,11 +4,21 @@ import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import uk from './locales/uk.json';
 
-const savedLanguage = localStorage.getItem('taskflow-language');
+function getSavedLanguage() {
+    try {
+        const language = localStorage.getItem(
+            'taskflow-language'
+        );
 
-const language = ['uk', 'en'].includes(savedLanguage)
-    ? savedLanguage
-    : 'uk';
+        return ['uk', 'en'].includes(language)
+            ? language
+            : 'uk';
+    } catch {
+        return 'uk';
+    }
+}
+
+const language = getSavedLanguage();
 
 i18n.use(initReactI18next).init({
     resources: {
@@ -28,8 +38,16 @@ i18n.use(initReactI18next).init({
 document.documentElement.lang = language;
 
 i18n.on('languageChanged', (language) => {
-    localStorage.setItem('taskflow-language', language);
     document.documentElement.lang = language;
+
+    try {
+        localStorage.setItem(
+            'taskflow-language',
+            language
+        );
+    } catch (error) {
+        console.warn('Failed to save language:', error);
+    }
 });
 
 export default i18n;

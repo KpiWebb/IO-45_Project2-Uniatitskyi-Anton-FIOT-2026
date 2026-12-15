@@ -17,6 +17,9 @@ import { initialTasks } from './data/tasks';
 import { getToday } from './utils/date';
 import { filterTasks } from './utils/filterTasks';
 
+import useLocalStorage from './hooks/useLocalStorage';
+import { isValidTaskList } from './utils/validation';
+
 const DEFAULT_FILTERS = {
     search: '',
     priority: 'all',
@@ -28,7 +31,11 @@ export default function App() {
     const { t, i18n } = useTranslation();
 
     const [activePage, setActivePage] = useState('all');
-    const [tasks, setTasks] = useState(initialTasks);
+    const [tasks, setTasks] = useLocalStorage(
+        'taskflow-tasks',
+        initialTasks,
+        isValidTaskList
+    );
     const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
     const [isFormOpen, setIsFormOpen] = useState(false);
